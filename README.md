@@ -13,14 +13,17 @@ Atlas Lattice solves this by separating **a minimal always-loaded entrypoint** f
 ```mermaid
 flowchart TD
     Clients["Multi-Client Entrypoints (Codex / Claude / Gemini / Desktop)"] -->|Symlink| Entry["Global Entry AGENTS.md (Core Principles + Task Router)"]
+    Clients -->|Symlink| SkillsRepo["Dedicated Skills Library (Metadata Discovery -> Dynamic On-Demand Load)"]
     Entry -->|Read Before First Reply| Core["Expression & Capabilities (writing.md / skills.md)"]
-    Entry -->|Load On Demand| Domain["Domain Modules (principles / coding / reports / project-agents / maintenance)"]
+    Entry -->|Read On Project Entry| Project["project-agents.md + Local AGENTS.md / README.md"]
+    Entry -->|Read Before Coding| Coding["coding.md"]
+    Entry -->|Load On Demand| Domain["Other Domain Modules (principles / reports / maintenance)"]
     Entry -->|Local & Cross-AI| Collab["Collaboration Templates (local-manage / agent-interaction / cross-ai)"]
-    Entry -->|Project Overrides| Project["Project AGENTS.md (Purpose / Boundaries / Real Commands)"]
 ```
 
-- **Minimal Always-On Entrypoint**: `AGENTS.md` stays short. It holds only universal principles (fact & ROI priority, requirement clarity, intentional concept naming, safe file collaboration, operational boundaries) and a conditional routing table.
-- **Progressive Disclosure**: Only `writing.md` and `skills.md` are read before the first reply. All other modules are loaded strictly on demand based on the current task, preventing context bloat.
+- **Minimal Always-On Entrypoint**: `AGENTS.md` stays short. It holds only universal principles (fact & ROI priority, requirement clarity, intentional concept naming without numeric filename prefixes, safe file collaboration, strict edit/fast-fail operational boundaries) and a conditional routing table.
+- **Progressive Disclosure & Staged Pre-Reads**: Only `writing.md` and `skills.md` are read before the first reply; `project-agents.md` (alongside local `AGENTS.md`/`README.md`) is loaded when entering a project, and `coding.md` is loaded before writing or editing any code/script. All other modules are loaded strictly on demand, preventing context bloat.
+- **Dedicated Dynamically-Loaded Skills Library**: Skills live in a dedicated shared repository (`<SHARED_SKILLS_DIR>`), decoupled from rule files and symlinked into every client's skill-discovery directory. Clients discover only lightweight skill metadata upfront and dynamically load full `SKILL.md` instructions, scripts, and references only when a task triggers them—keeping personal skills single-source and platform/plugin skills aliased without duplicating content.
 - **Human vs. AI Separation in Projects**: Defined in `project-agents.md`, project roots keep a single human-facing navigation file and clean folder names without numeric prefixes, while AI-only logs, caches, and intermediate artifacts live in `.work/` or `_system/`. Project `AGENTS.md` files record only local purpose, module boundaries, and real verification commands without duplicating global rules.
 - **Coordinator & Task Owner Collaboration**: `cross-ai.md` and `agent-interaction.md` establish a pattern for delegating bounded subtasks via short task briefs and sharing read-only session history across clients.
 
