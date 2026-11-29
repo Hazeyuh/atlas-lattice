@@ -14,15 +14,17 @@ Atlas Lattice solves this by separating **a minimal always-loaded entrypoint** f
 flowchart TD
     Clients["Multi-Client Entrypoints (Codex / Claude / Gemini / Desktop)"] -->|Symlink| Entry["Global Entry AGENTS.md (Core Principles + Task Router)"]
     Clients -->|Symlink| SkillsRepo["Dedicated Skills Library (Metadata Discovery -> Dynamic On-Demand Load)"]
-    Entry -->|Read Before First Reply| Core["Expression & Capabilities (writing.md / skills.md)"]
-    Entry -->|Read On Project Entry| Project["project-agents.md + Local AGENTS.md / README.md"]
+    Entry -->|Everyday Questions| Core["Answer From Core Rules; No Additional Global Pre-Reads"]
+    Entry -->|Read On Project Entry| Project["Local AGENTS.md / README.md"]
     Entry -->|Read Before Coding| Coding["coding.md"]
-    Entry -->|Load On Demand| Domain["Other Domain Modules (principles / reports / maintenance)"]
+    Entry -->|Task Trigger Only| Domain["Domain Modules (writing / skills / project-agents / principles / reports / maintenance)"]
     Entry -->|Local & Cross-AI| Collab["Collaboration Templates (local-manage / agent-interaction / cross-ai)"]
 ```
 
-- **Minimal Always-On Entrypoint**: `AGENTS.md` stays short. It holds only universal principles (fact & ROI priority, requirement clarity, intentional concept naming without numeric filename prefixes, safe file collaboration, strict edit/fast-fail operational boundaries) and a conditional routing table.
-- **Progressive Disclosure & Staged Pre-Reads**: Only `writing.md` and `skills.md` are read before the first reply; `project-agents.md` (alongside local `AGENTS.md`/`README.md`) is loaded when entering a project, and `coding.md` is loaded before writing or editing any code/script. All other modules are loaded strictly on demand, preventing context bloat.
+- **Single Always-On Core**: `AGENTS.md` holds core working principles, everyday reply style, operational boundaries, and a conditional routing table. Daily questions, discussions, and routine terminal checks need no additional global pre-reads.
+- **Task-Triggered Loading**: Read a project's local `AGENTS.md`/`README.md` on entry. Load domain modules only when their specific trigger applies: `coding.md` before engineering changes, `project-agents.md` for directory or project-entry documentation changes, and `writing.md` for substantial document work. Reuse already-read, unchanged instructions.
+- **Engineering & Verification**: Engineering rules specify removal of obsolete interfaces after checking callers, reuse of mature dependencies, end-to-end data contracts, and advance notice of acceptance criteria followed by real verification. Use plain names for ordinary work and short names only for reusable modules.
+- **Selective Skills**: Use no skill by default. Load a specialized workflow when it materially improves the result, preserve user constraints, and state actual skill use in the final reply.
 - **Dedicated Dynamically-Loaded Skills Library**: Skills live in a dedicated shared repository (`<SHARED_SKILLS_DIR>`), decoupled from rule files and symlinked into every client's skill-discovery directory. Clients discover only lightweight skill metadata upfront and dynamically load full `SKILL.md` instructions, scripts, and references only when a task triggers them—keeping personal skills single-source and platform/plugin skills aliased without duplicating content.
 - **Human vs. AI Separation in Projects**: Defined in `project-agents.md`, project roots keep a single human-facing navigation file and clean folder names without numeric prefixes, while AI-only logs, caches, and intermediate artifacts live in `.work/` or `_system/`. Project `AGENTS.md` files record only local purpose, module boundaries, and real verification commands without duplicating global rules.
 - **Coordinator & Task Owner Collaboration**: `cross-ai.md` and `agent-interaction.md` establish a pattern for delegating bounded subtasks via short task briefs and sharing read-only session history across clients.
@@ -60,3 +62,9 @@ Atlas Lattice synthesizes ideas from open-source agent guidelines and engineerin
 1. Clone this repository to a stable local path (e.g., `~/AgentRules`).
 2. Symlink `AGENTS.md` to your client global rule locations (for example, `~/.codex/AGENTS.md`) or include it in your global agent instructions.
 3. Replace placeholder paths (`<AGENT_RULES_DIR>`, `<SHARED_SKILLS_DIR>`) and customize the local resource tables in `local-manage.md`, `agent-interaction.md`, and `cross-ai.md` for your machine.
+
+## Public Snapshot & Privacy
+
+This public snapshot, updated on **2026-11-29**, incorporates the local rule revision from **2026-11-28**. It replaces the earlier mandatory writing/skills pre-reads with one always-loaded core and precise task triggers, and refreshes engineering, documentation, reporting, maintenance, and collaboration rules.
+
+Repository links are relative. Machine-specific resource paths, device identities, organization services, model/provider defaults, private writing samples, and remote deployment details are omitted or represented by placeholders. Skills, credentials, session databases, and local deployment scripts are not bundled. Configure those privately on each machine; remote deployments should carry only rules applicable to that environment.
