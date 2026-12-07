@@ -23,10 +23,10 @@ flowchart TD
 
 - **Single Always-On Core**: `AGENTS.md` holds core working principles, everyday reply style, operational boundaries, and a conditional routing table. Daily questions, discussions, and routine terminal checks need no additional global pre-reads.
 - **Task-Triggered Loading**: Read a project's local `AGENTS.md`/`README.md` on entry. Load domain modules only when their specific trigger applies: `coding.md` before engineering changes, `project-agents.md` for directory or project-entry documentation changes, and `writing.md` for substantial document work. Reuse already-read, unchanged instructions.
-- **Engineering & Verification**: Engineering rules specify removal of obsolete interfaces after checking callers, reuse of mature dependencies, end-to-end data contracts, and advance notice of acceptance criteria followed by real verification. Use plain names for ordinary work and short names only for reusable modules.
-- **Selective Skills**: Use no skill by default. Load a specialized workflow when it materially improves the result, preserve user constraints, and state actual skill use in the final reply.
+- **Engineering & Verification**: The engineering notes cover behavior-preserving refactoring, compatibility, data contracts, and verification against real behavior.
+- **On-Demand Resources**: Consult local Recipe and Skill indexes when relevant to the task.
 - **Dedicated Dynamically-Loaded Skills Library**: Skills live in a dedicated shared repository (`<SHARED_SKILLS_DIR>`), decoupled from rule files and symlinked into every client's skill-discovery directory. Clients discover only lightweight skill metadata upfront and dynamically load full `SKILL.md` instructions, scripts, and references only when a task triggers them—keeping personal skills single-source and platform/plugin skills aliased without duplicating content.
-- **Human vs. AI Separation in Projects**: Defined in `project-agents.md`, project roots keep a single human-facing navigation file and clean folder names without numeric prefixes, while AI-only logs, caches, and intermediate artifacts live in `.work/` or `_system/`. Project `AGENTS.md` files record only local purpose, module boundaries, and real verification commands without duplicating global rules.
+- **Human vs. AI Separation in Projects**: Defined in `project-agents.md`, personal projects use one main reader-facing entry and descriptive names, while AI-only logs, caches, and intermediate artifacts live in `.work/` or `_system/`. Project `AGENTS.md` files record only local purpose, module boundaries, and real verification commands without duplicating global rules.
 - **Coordinator & Task Owner Collaboration**: `cross-ai.md` and `agent-interaction.md` establish a pattern for delegating bounded subtasks via short task briefs and sharing read-only session history across clients.
 
 ## Repository Structure
@@ -34,10 +34,10 @@ flowchart TD
 | File | Purpose |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Global entrypoint: core principles and task-based router |
-| [principles.md](principles.md) | Full working principles, requirement analysis, and file collaboration |
+| [principles.md](principles.md) | Workspace organization and file collaboration |
 | [coding.md](coding.md) | Architecture, refactoring, debugging, testing, and PR/Git standards |
 | [writing.md](writing.md) | Prose, technical documentation, and Markdown collaboration rules |
-| [skills.md](skills.md) | Skill selection, announcement, and shared maintenance pattern |
+| [skills.md](skills.md) | Skill discovery and shared registration |
 | [reports.md](reports.md) | Scientific/engineering reports, data consistency, and delivery checks |
 | [project-agents.md](project-agents.md) | Project-level `AGENTS.md` and directory organization rules |
 | [maintenance.md](maintenance.md) | Ongoing maintenance and single-source-of-truth rules |
@@ -65,6 +65,6 @@ Atlas Lattice synthesizes ideas from open-source agent guidelines and engineerin
 
 ## Public Snapshot & Privacy
 
-This public snapshot, updated on **2026-11-29**, incorporates the local rule revision from **2026-11-28**. It replaces the earlier mandatory writing/skills pre-reads with one always-loaded core and precise task triggers, and refreshes engineering, documentation, reporting, maintenance, and collaboration rules.
+This public snapshot, updated on **2026-12-07**, brings six working principles into the always-loaded entrypoint and removes redundant tool and workflow constraints.
 
 Repository links are relative. Machine-specific resource paths, device identities, organization services, model/provider defaults, private writing samples, and remote deployment details are omitted or represented by placeholders. Skills, credentials, session databases, and local deployment scripts are not bundled. Configure those privately on each machine; remote deployments should carry only rules applicable to that environment.
