@@ -21,7 +21,7 @@ flowchart TD
     Entry -->|Local & Cross-AI| Collab["Collaboration Templates (local-manage / agent-interaction / cross-ai)"]
 ```
 
-- **Single Always-On Core**: `AGENTS.md` holds core working principles, everyday reply style, operational boundaries, and a conditional routing table. Daily questions, discussions, and routine terminal checks need no additional global pre-reads.
+- **Single Always-On Core**: `AGENTS.md` holds core working principles, everyday reply style, operational boundaries, and task-specific references. Before adding a global rule, check whether it still applies in an unrelated project. Keep resource permissions with the resource and local conventions in the nearest project instructions. Daily questions, discussions, and routine terminal checks need no additional global pre-reads.
 - **Task-Triggered Loading**: Read a project's local `AGENTS.md`/`README.md` on entry. Load domain modules only when their specific trigger applies: `coding.md` before engineering changes, `project-agents.md` for directory or project-entry documentation changes, and `writing.md` for substantial document work. Reuse already-read, unchanged instructions.
 - **Engineering & Verification**: The engineering notes cover behavior-preserving refactoring, compatibility, data contracts, and verification against real behavior.
 - **On-Demand Resources**: Consult local Recipe and Skill indexes when relevant to the task.
